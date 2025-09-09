@@ -1,0 +1,31 @@
+﻿@*
+   
+*@
+@{
+    ViewData["Title"] = "Track  Claim";
+}
+
+<h2>Login</h2>
+<form>
+    <label>Email</label>
+    <input type="email" class="form-control" required />
+    <label>Password</label>
+    <input type="password" class="form-control" required />
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+<p>Don't have an account? <a href="/Account/Register">Register</a></p>
+
+<style>
+    body {
+        background: #1b3a1b;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        background: #f5f5dc;
+        color: #212121;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+</style>

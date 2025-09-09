@@ -1,0 +1,43 @@
+﻿@*
+     ViewData["Title"] = "Track  Claim";
+*@
+@{
+    ViewData["Title"] = "Track  Claim";
+}
+<h2>Track Claim Status</h2>
+
+<style>
+    body {
+        background: #1b3a1b;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        background: #f5f5dc;
+        color: #212121;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+</style>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Claim ID</th>
+        <th>Date Submitted</th>
+        <th>Status</th>
+        <th>Remarks</th>
+    </tr>
+    <tr>
+        <td>12345</td>
+        <td>2025-09-02</td>
+        <td><span class="badge bg-warning">Pending</span></td>
+        <td>Awaiting Coordinator Approval</td>
+    </tr>
+    <tr>
+        <td>12346</td>
+        <td>2025-09-01</td>
+        <td><span class="badge bg-success">Approved</span></td>
+        <td>Approved by Academic Manager</td>
+    </tr>
+</table>

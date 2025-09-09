@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    body {
+        background: #1b3a1b; /* dark green */
+    }
+    .card {
+        background: #f5f5dc; /* beige */
+        border-radius: 12px;
+        color: #212121; /* dark text for readability */
+    }
+    .btn-softpink {
+        background-color: #ffc1cc; /* soft pink */
+        color: #212121;
+        border: none;
+    }
+    .btn-softpink:hover {
+        background-color: #ffb6c1; /* slightly deeper soft pink */
+        color: #212121;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Contract Monthly Claim System</h2>
+    <div class="row g-4">
+
+        <!-- Login -->
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <div class="card-body">
+                    <h5 class="card-title">Login</h5>
+                    <p class="card-text">Access your account.</p>
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-softpink">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register -->
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <div class="card-body">
+                    <h5 class="card-title">Register</h5>
+                    <p class="card-text">Create a new lecturer account.</p>
+                    <a href="@Url.Action("Register", "Account")" class="btn btn-softpink">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Claim -->
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <div class="card-body">
+                    <h5 class="card-title">Submit Claim</h5>
+                    <p class="card-text">Submit your monthly teaching claims.</p>
+                    <a href="@Url.Action("Submit", "Claims")" class="btn btn-softpink">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Track Status -->
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3">
+                <div class="card-body">
+                    <h5 class="card-title">Track Status</h5>
+                    <p class="card-text">Check your claim approval progress.</p>
+                    <a href="@Url.Action("Track", "Claims")" class="btn btn-softpink">Go</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
