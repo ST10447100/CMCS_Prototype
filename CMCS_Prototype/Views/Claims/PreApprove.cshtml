@@ -1,0 +1,34 @@
+﻿@model IEnumerable<CMCS_Prototype.Models.Claim>
+@{
+    ViewData["Title"] = "Pre-Approve Claims";
+}
+
+<h2>Pre-Approve Claims (Coordinator View)</h2>
+
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th>Module</th>
+            <th>Hours</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Module</td>
+                <td>@item.Hours</td>
+                <td><span class="badge bg-warning">@item.Status</span></td>
+                <td>
+                    <form asp-action="PreApprove" method="post" style="display:inline;">
+                        <input type="hidden" name="claimId" value="@item.ClaimID" />
+                        <button type="submit" name="action" value="PreApprove" class="btn btn-success btn-sm">Pre-Approve</button>
+                        <button type="submit" name="action" value="Reject" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

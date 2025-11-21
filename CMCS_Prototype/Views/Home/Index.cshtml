@@ -1,19 +1,52 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<CMCS_Prototype.Models.Claim>  //  Full namespace 
+
+@{
+    ViewBag.Title = "Claims List";
 }
 
-<style>
-    body {
-        background: #1b3a1b; /* dark green */
-    }
-    .card {
-        background: #f5f5dc; /* beige */
-        border-radius: 12px;
-        color: #212121; /* dark text for readability */
-    }
-    .btn-softpink {
-        background-color: #ffc1cc; /* soft pink */
-        color: #212121;
-        border: none;
-    }
-    }
+<h2 class="text-center mb-4 text-primary">Active Claims Overview</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover shadow-sm rounded">
+            <thead class="table-dark">
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Module Name</th>
+                    <th>Faculty Name</th>
+                    <th>Sessions</th>
+                    <th>Hours</th>
+                    <th>Rate (ZAR)</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.ClaimID</td>
+                        <td>@(claim.ModuleName ?? "N/A")</td>
+                        <td>@(claim.FacultyName ?? "N/A")</td>
+                        <td>@claim.NumberOfSessions</td>
+                        <td>@claim.NumberOfHours</td>
+                        <td>@claim.AmountOfRate</td>
+                        <td>
+                            <span class="badge @(claim.ClaimStatus == "Approved" ? "bg-success" : claim.ClaimStatus == "Pending" ? "bg-warning" : "bg-danger")">
+                                @claim.ClaimStatus
+                            </span>
+                        </td>
+                        <td>@claim.CreatingDate.ToShortDateString()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        <h4>No claims available. Add some to get started!</h4>
+    </div>
+}

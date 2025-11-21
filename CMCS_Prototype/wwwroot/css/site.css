@@ -20,3 +20,59 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* CMCS Professional Theme */
+/* Professional Theme Overrides */
+body {
+    background-color: #f8f9fa; /* Light gray background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+    .table th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.9em;
+        letter-spacing: 0.5px;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: #e3f2fd; /* Light blue hover */
+    transform: scale(1.01); /* Subtle zoom */
+    transition: all 0.2s ease;
+}
+
+.badge {
+    font-size: 0.8em;
+    padding: 0.5em 0.75em;
+}
+
+h2 {
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+/* Responsive: On small screens, table becomes scrollable */
+@media (max-width: 768px) {
+    .table-responsive {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+}

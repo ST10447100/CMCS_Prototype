@@ -1,0 +1,129 @@
+﻿@model CMCS_Prototype.Models.Claim
+@{
+    ViewData["Title"] = "Submit Monthly Claim";
+}
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-primary mb-4">Submit Monthly Claim</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Success!</strong> @TempData["Success"]
+            <button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Error:</strong> @TempData["Error"]
+            <button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form asp-action="SubmitClaim" method="post" enctype="multipart/form-data">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Claim Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Hours Worked <span class="text-danger">*</span></label>
+                                <input asp-for="HoursWorked" class="form-control" id="HoursWorked" placeholder="e.g. 45.50" />
+                                <span asp-validation-for="HoursWorked" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Hourly Rate (R) <span class="text-danger">*</span></label>
+                                <input asp-for="HourlyRate" class="form-control" id="HourlyRate" placeholder="e.g. 450.00" />
+                                <span asp-validation-for="HourlyRate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Total Amount (R)</label>
+                                <input type="text" id="TotalAmount" class="form-control fw-bold text-success fs-4" readonly value="0.00" style="background-color:#f8fff8;" />
+                                <input type="hidden" asp-for="TotalAmount" id="HiddenTotal" /> <!-- sent to server -->
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Additional Notes (optional)</label>
+                                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="e.g. Extra tutoring for PROG6212 students"></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Supporting Document (PDF/Word) <span class="text-danger">*</span></label>
+                                <input type="file" name="document" accept=".pdf,.doc,.docx" class="form-control" required />
+                                <small class="form-text text-muted">Only PDF or Word documents allowed · Max 10 MB</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success btn-lg px-5">Submit Claim</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-3">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Claim Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Lecturer:</strong> @User.Identity.Name</p>
+                        <p><strong>Date:</strong> @DateTime.Now:dddd, dd MMMM yyyy)</p>
+                        <hr>
+                        <h3 class="text-success">Total: <span id="displayTotal">R 0.00</span></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const hoursWorked = document.getElementById("HoursWorked");
+            const hourlyRate = document.getElementById("HourlyRate");
+            const totalAmount = document.getElementById("TotalAmount");
+            const hiddenTotal = document.getElementById("HiddenTotal");
+            const displayTotal = document.getElementById("displayTotal");
+
+            const updateTotal = () => {
+                let hours = parseFloat(hoursWorked.value.replace(',', '.')) || 0;
+                let rate = parseFloat(hourlyRate.value.replace(',', '.')) || 0;
+                let total = (hours * rate).toFixed(2);
+
+                totalAmount.value = total;
+                hiddenTotal.value = total;
+                displayTotal.innerText = "R " + total;
+            };
+
+            hoursWorked.addEventListener("input", updateTotal);
+            hourlyRate.addEventListener("input", updateTotal);
+
+            // Format to 2 decimals when user leaves the field (nice UX)
+            [hoursWorked, hourlyRate].forEach(input => {
+                input.addEventListener("blur", function () {
+                    let num = parseFloat(this.value.replace(',', '.'));
+                    if (!isNaN(num) && this.value !== "") {
+                        this.value = num.toFixed(2);
+                    }
+                });
+            });
+
+            updateTotal(); // run once on load
+        });
+    </script>
+}
